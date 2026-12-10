@@ -176,7 +176,8 @@ def create_app(parser: Parser | None = None, store: Store | None = None) -> Fast
         return {"ok": True}
 
     @app.get("/api/recipes/{rid}/render", response_class=HTMLResponse)
-    async def render(rid: int, version: int | None = None, theme: str = "classic",
+    async def render(rid: int, version: int | None = None,
+                     theme: str = Query("classic", pattern=r"^[a-zA-Z0-9_-]+$"),
                      servings: float | None = Query(None, gt=0, le=1000)) -> str:
         _, recipe = _get(rid, version)
         safe_theme = theme if theme in themes() else "classic"
@@ -189,7 +190,8 @@ def create_app(parser: Parser | None = None, store: Store | None = None) -> Fast
         return shopping_list(recipe, scale_factor(recipe, servings))
 
     @app.get("/api/recipes/{rid}/export")
-    async def export(rid: int, version: int | None = None, theme: str = "classic",
+    async def export(rid: int, version: int | None = None,
+                     theme: str = Query("classic", pattern=r"^[a-zA-Z0-9_-]+$"),
                      servings: float | None = Query(None, gt=0, le=1000)) -> Response:
         _, recipe = _get(rid, version)
         safe_theme = theme if theme in themes() else "classic"
