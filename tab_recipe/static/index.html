@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tab-Rezept</title>
+  <link rel="stylesheet" href="/static/fonts.css" />
+  <link rel="stylesheet" href="/static/recipe.css" />
+  <link rel="stylesheet" href="/themes.css" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Tab<span>·</span>Rezept</a>
+    <p class="tagline">Rezepte als Tabelle – metrisch, auf einen Blick.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <button id="newBtn" class="btn btn--primary btn--block" type="button">+ Neues Rezept</button>
+      <h2 class="side-h">Verlauf</h2>
+      <ul id="history" class="history"></ul>
+    </aside>
+
+    <main class="main">
+      <section id="inputCard" class="card">
+        <label class="label" for="recipeText">Rezept einfügen</label>
+        <textarea id="recipeText" rows="14"
+          placeholder="Füge hier ein komplettes Rezept ein – Zutaten und Zubereitung, in beliebiger Sprache und mit beliebigen Einheiten (Cups, oz, °F …)."></textarea>
+        <div class="row">
+          <label class="inline">Modell
+            <select id="modelSelect"><option value="">Standard</option></select>
+          </label>
+          <span class="spacer"></span>
+          <button id="convertBtn" class="btn btn--primary" type="button">In Tabelle umwandeln</button>
+        </div>
+      </section>
+
+      <div id="status" class="status" hidden></div>
+
+      <section id="resultCard" class="card" hidden>
+        <div class="toolbar">
+          <div class="tool">
+            <span class="label">Farbschema</span>
+            <div id="themes" class="themes"></div>
+          </div>
+          <div class="tool-row">
+            <label class="inline">Portionen
+              <span class="stepper">
+                <button type="button" data-step="-1" aria-label="weniger">−</button>
+                <input id="servings" type="number" min="0.5" step="0.5" />
+                <button type="button" data-step="1" aria-label="mehr">+</button>
+              </span>
+            </label>
+            <label class="inline">Version <select id="versionSelect"></select></label>
+            <span class="spacer"></span>
+            <button id="pngBtn" class="btn" type="button">PNG</button>
+            <button id="printBtn" class="btn" type="button">Drucken / PDF</button>
+            <button id="htmlBtn" class="btn" type="button">HTML</button>
+            <button id="deleteBtn" class="btn btn--danger" type="button" title="Rezept löschen">Löschen</button>
+          </div>
+          <p id="usageInfo" class="usage" hidden></p>
+        </div>
+
+        <div id="preview" class="preview"></div>
+
+        <section class="shopping-list" aria-labelledby="shoppingListHeading">
+          <div class="shopping-list__head">
+            <div>
+              <h3 id="shoppingListHeading">Einkaufsliste</h3>
+              <p class="hint">Zutaten sind zusammengefasst und auf die gewählten Portionen skaliert.</p>
+            </div>
+            <button id="copyShoppingListBtn" class="btn" type="button">Liste kopieren</button>
+          </div>
+          <textarea id="shoppingListText" class="shopping-list__text" rows="8" readonly aria-label="Kopierbare Einkaufsliste"></textarea>
+        </section>
+
+        <details class="fix" id="fixPanel">
+          <summary>Stimmt etwas nicht? Korrigieren &amp; neu generieren</summary>
+          <p class="hint">Beschreibe, was falsch ist (z. B. „Butter sind 200 g, nicht 20 g“ oder „Der Teig muss vor dem Backen 1 Std. ruhen“). Copilot erzeugt eine neue Version; alte Versionen bleiben erhalten.</p>
+          <textarea id="feedback" rows="3" placeholder="Was soll korrigiert werden? (optional)"></textarea>
+          <div class="row">
+            <span class="spacer"></span>
+            <button id="regenBtn" class="btn btn--primary" type="button">Neu generieren</button>
+          </div>
+        </details>
+
+        <details class="fix" id="jsonPanel">
+          <summary>Manuell bearbeiten (JSON)</summary>
+          <p class="hint">Mengen bitte in der Original-Einheit lassen (Feld <code>unit</code>) – die Umrechnung ins metrische System passiert automatisch.</p>
+          <textarea id="jsonEdit" rows="16" spellcheck="false"></textarea>
+          <div class="row">
+            <span class="spacer"></span>
+            <button id="saveJsonBtn" class="btn" type="button">Als neue Version speichern</button>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/vendor/html-to-image.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
