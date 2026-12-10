@@ -289,22 +289,23 @@ def _embedded_fonts(theme: str) -> str:
 
 
 def render_document(recipe: Recipe, theme: str = DEFAULT_THEME, servings: float | None = None) -> str:
-    if theme not in themes():
-        theme = DEFAULT_THEME
+    available_themes = themes()
+    safe_theme = theme if theme in available_themes else DEFAULT_THEME
+    safe_servings = servings if isinstance(servings, (int, float)) and float("-inf") < float(servings) < float("inf") else None
     css = (STATIC / "recipe.css").read_text(encoding="utf-8")
-    bg = themes()[theme]["ground"]
+    bg = available_themes[safe_theme]["ground"]
     return f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{escape(recipe.title)}</title>
 <style>
-{_embedded_fonts(theme)}
+{_embedded_fonts(safe_theme)}
 {css}
-{theme_css(theme)}
+{theme_css(safe_theme)}
 body {{ margin: 0; padding: 2rem 1rem; background: {bg}; }}
 .rgf {{ max-width: 1000px; margin: 0 auto; }}
 </style></head>
 <body>
-{render_fragment(recipe, theme, servings)}
+{render_fragment(recipe, safe_theme, safe_servings)}
 </body></html>
 """
