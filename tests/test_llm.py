@@ -1,7 +1,7 @@
 from datetime import timedelta
 from types import SimpleNamespace as NS
 
-from tab_recipe.llm import Usage
+from mise.llm import Usage
 
 
 def _usage_event(inp, out, cost, nano_aiu):

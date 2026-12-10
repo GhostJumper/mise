@@ -10,7 +10,7 @@ htmlcov/
 *.egg-info/
 
 # Local runtime state and credentials
-/.tab-recipe/
+/.mise-run/
 .scratch/
 data/
 *.db

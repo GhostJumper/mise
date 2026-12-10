@@ -61,9 +61,9 @@ GENERAL
   (e.g. "Servieren") only when needed to connect the graph.
 """
 
-DEFAULT_TIMEOUT = float(os.environ.get("TAB_RECIPE_TIMEOUT", "300"))
+DEFAULT_TIMEOUT = float(os.environ.get("MISE_TIMEOUT", "300"))
 MAX_ATTEMPTS = 3
-log = logging.getLogger("tab_recipe")
+log = logging.getLogger("mise")
 
 
 class Usage(BaseModel):
@@ -105,7 +105,7 @@ class Conversion(NamedTuple):
 
 class CopilotParser:
     def __init__(self, default_model: str | None = None) -> None:
-        self.default_model = default_model or os.environ.get("TAB_RECIPE_MODEL") or None
+        self.default_model = default_model or os.environ.get("MISE_MODEL") or None
         self._client: CopilotClient | None = None
         self._lock = asyncio.Lock()
         self._models: list[str] | None = None

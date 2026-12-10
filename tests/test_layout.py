@@ -1,4 +1,4 @@
-from tab_recipe.layout import OpCell, build_layout, compute_timing, sanitize
+from mise.layout import OpCell, build_layout, compute_timing, sanitize
 
 from .factories import ing, pancakes, step
 

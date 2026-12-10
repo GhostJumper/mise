@@ -18,7 +18,7 @@ from .models import Recipe
 from .render import STATIC, all_themes_css, render_document, render_fragment, scale_factor, shopping_list, themes
 from .storage import Store
 
-log = logging.getLogger("tab_recipe")
+log = logging.getLogger("mise")
 ROOT = Path(__file__).resolve().parent.parent
 _UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
 
@@ -64,14 +64,14 @@ def create_app(parser: Parser | None = None, store: Store | None = None) -> Fast
         from .llm import CopilotParser
 
         parser = CopilotParser()
-    store = store or Store(os.environ.get("TAB_RECIPE_DB", ROOT / "data" / "recipes.db"))
+    store = store or Store(os.environ.get("MISE_DB", ROOT / "data" / "recipes.db"))
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         yield
         await parser.close()
 
-    app = FastAPI(title="Tab-Rezept", lifespan=lifespan)
+    app = FastAPI(title="Mise", lifespan=lifespan)
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
     def _get(rid: int, version: int | None = None) -> tuple[int, Recipe]:

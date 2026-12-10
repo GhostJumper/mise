@@ -1,4 +1,4 @@
-from tab_recipe.models import Ingredient, Recipe, Step
+from mise.models import Ingredient, Recipe, Step
 
 
 def ing(id, name, amount, unit, kind="solid", **kw):

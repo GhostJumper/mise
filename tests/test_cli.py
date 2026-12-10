@@ -8,7 +8,7 @@ from urllib.request import urlopen
 
 import pytest
 
-from tab_recipe import __main__ as cli
+from mise import __main__ as cli
 
 
 def test_stop_shuts_down_only_the_requested_server(tmp_path, monkeypatch):
@@ -22,13 +22,13 @@ def test_stop_shuts_down_only_the_requested_server(tmp_path, monkeypatch):
         available.close()
 
         start = (
-            "from pathlib import Path; from tab_recipe import __main__ as cli; "
+            "from pathlib import Path; from mise import __main__ as cli; "
             "cli.RUN_DIR = Path.cwd(); cli.main()"
         )
         with subprocess.Popen(
             [sys.executable, "-c", start, "--port", str(port)],
             cwd=tmp_path,
-            env={**os.environ, "TAB_RECIPE_DB": ":memory:"},
+            env={**os.environ, "MISE_DB": ":memory:"},
         ) as server:
             try:
                 deadline = time.monotonic() + 10
@@ -44,14 +44,14 @@ def test_stop_shuts_down_only_the_requested_server(tmp_path, monkeypatch):
 
                 with monkeypatch.context() as stop:
                     stop.setattr(cli, "STOP_TIMEOUT", 0.1)
-                    stop.setattr(sys, "argv", ["tab-recipe", "stop", "--port", str(other_port)])
+                    stop.setattr(sys, "argv", ["mise", "stop", "--port", str(other_port)])
                     with pytest.raises(SystemExit, match="Kein Stopp bestätigt"):
                         cli.main()
                 assert server.poll() is None
                 with socket.create_connection(("127.0.0.1", other_port), timeout=1):
                     pass
 
-                monkeypatch.setattr(sys, "argv", ["tab-recipe", "stop", "--port", str(port)])
+                monkeypatch.setattr(sys, "argv", ["mise", "stop", "--port", str(port)])
                 cli.main()
                 assert server.wait(timeout=5) == 0
                 assert not list(tmp_path.glob("stop-*"))

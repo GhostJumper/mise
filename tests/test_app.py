@@ -1,10 +1,10 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from tab_recipe.app import create_app
-from tab_recipe.llm import Conversion, Usage
-from tab_recipe.models import Recipe
-from tab_recipe.storage import Store
+from mise.app import create_app
+from mise.llm import Conversion, Usage
+from mise.models import Recipe
+from mise.storage import Store
 
 from .factories import pancakes
 

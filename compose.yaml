@@ -1,0 +1,14 @@
+services:
+  mise:
+    image: unrea1/mise:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      COPILOT_GITHUB_TOKEN: ${COPILOT_GITHUB_TOKEN:?COPILOT_GITHUB_TOKEN fehlt in .env}
+      MISE_MODEL: ${MISE_MODEL:-}
+    volumes:
+      - mise-data:/data
+
+volumes:
+  mise-data:

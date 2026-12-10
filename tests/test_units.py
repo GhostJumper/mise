@@ -1,6 +1,6 @@
 import pytest
 
-from tab_recipe.units import Qty, format_qty, metricize_text, to_metric
+from mise.units import Qty, format_qty, metricize_text, to_metric
 
 from .factories import ing
 
