@@ -179,7 +179,8 @@ def create_app(parser: Parser | None = None, store: Store | None = None) -> Fast
     async def render(rid: int, version: int | None = None, theme: str = "classic",
                      servings: float | None = Query(None, gt=0, le=1000)) -> str:
         _, recipe = _get(rid, version)
-        return render_fragment(recipe, theme, servings)
+        safe_theme = theme if theme in themes() else "classic"
+        return render_fragment(recipe, safe_theme, servings)
 
     @app.get("/api/recipes/{rid}/shopping-list", response_class=PlainTextResponse)
     async def get_shopping_list(rid: int, version: int | None = None,
@@ -191,10 +192,11 @@ def create_app(parser: Parser | None = None, store: Store | None = None) -> Fast
     async def export(rid: int, version: int | None = None, theme: str = "classic",
                      servings: float | None = Query(None, gt=0, le=1000)) -> Response:
         _, recipe = _get(rid, version)
+        safe_theme = theme if theme in themes() else "classic"
         title = recipe.title.lower().translate(_UMLAUTS)
         slug = re.sub(r"[^a-z0-9]+", "-", title).strip("-") or "rezept"
         return Response(
-            render_document(recipe, theme, servings),
+            render_document(recipe, safe_theme, servings),
             media_type="text/html; charset=utf-8",
             headers={"Content-Disposition": f'attachment; filename="{slug}.html"'},
         )
