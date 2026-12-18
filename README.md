@@ -17,6 +17,10 @@ Das Parsen übernimmt **GitHub Copilot** über das
 [Copilot SDK](https://github.com/microsoft/copilot-sdk); Umrechnung, Layout und
 Rendering passieren deterministisch im Code.
 
+## Vorschau
+
+![Beispiel eines tabellarischen Rezepts für Chicken-Fajita-Burritos](docs/images/recipe-preview.png)
+
 ## Funktionen
 
 - Rezepttext → Operationsgraph (Copilot, strukturierte JSON-Ausgabe) → Tabelle
